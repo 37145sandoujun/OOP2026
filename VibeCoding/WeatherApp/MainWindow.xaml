@@ -1,0 +1,85 @@
+﻿<Window x:Class="WeatherApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="天気予報"
+        Height="600"
+        Width="700">
+
+    <Grid Margin="10">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- 現在の天気 -->
+
+        <StackPanel Grid.Row="0"
+                    Margin="0,0,0,20">
+
+            <TextBlock Text="東京の現在の天気"
+                       FontSize="24"
+                       FontWeight="Bold"
+                       Margin="0,0,0,10"/>
+
+            <TextBlock x:Name="WeatherTextBlock"
+                       FontSize="18"
+                       Margin="0,2"/>
+
+            <TextBlock x:Name="TemperatureTextBlock"
+                       FontSize="18"
+                       Margin="0,2"/>
+
+            <TextBlock x:Name="HumidityTextBlock"
+                       FontSize="18"
+                       Margin="0,2"/>
+
+            <TextBlock x:Name="WindSpeedTextBlock"
+                       FontSize="18"
+                       Margin="0,2"/>
+
+        </StackPanel>
+
+        <!-- 7日間予報 -->
+
+        <GroupBox Grid.Row="1"
+                  Header="7日間予報"
+                  FontSize="16">
+
+            <ListView x:Name="ForecastListView">
+
+                <ListView.View>
+
+                    <GridView>
+
+                        <GridViewColumn Header="日付"
+                                        Width="100"
+                                        DisplayMemberBinding="{Binding Date}" />
+
+                        <GridViewColumn Header="天気"
+                                        Width="150"
+                                        DisplayMemberBinding="{Binding WeatherDescription}" />
+
+                        <GridViewColumn Header="最高気温"
+                                        Width="100"
+                                        DisplayMemberBinding="{Binding MaxTemperature}" />
+
+                        <GridViewColumn Header="最低気温"
+                                        Width="100"
+                                        DisplayMemberBinding="{Binding MinTemperature}" />
+
+                        <GridViewColumn Header="降水確率(%)"
+                                        Width="120"
+                                        DisplayMemberBinding="{Binding PrecipitationProbability}" />
+
+                    </GridView>
+
+                </ListView.View>
+
+            </ListView>
+
+        </GroupBox>
+
+    </Grid>
+
+</Window>
