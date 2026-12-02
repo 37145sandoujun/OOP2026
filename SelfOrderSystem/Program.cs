@@ -17,6 +17,7 @@ builder.Services.AddDbContext<AppDbContext>(options => options.UseSqlServer(
 );
 ////////
 
+
 // builder.Services.AddDbContext<AppDbContext>(...) ‚ÌŒã‚Ö’Ç‰Á‚·‚é 
 builder.Services.AddDistributedMemoryCache();                    // Session‚Ì•Û‘¶—Ìˆæ‚Æ‚µ‚ÄƒAƒvƒŠ‚Ìƒƒ‚ƒŠ‚ğg‚¤
 

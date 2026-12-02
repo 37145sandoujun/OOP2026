@@ -17,7 +17,7 @@ namespace Exercise01
                 }
                 else
                 {
-                    Console.Write("アーティスト名：");
+                    Console.Write("アーティスト：");
                     string? srtistname = Console.ReadLine();
 
                     Console.Write("演奏時間（秒）：");
